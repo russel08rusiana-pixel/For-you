@@ -1,0 +1,770 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#19070e">
+<title>A Question From My Heart ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@400;500;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #14070d;
+    color: #ffe1e8;
+    font-family: 'Cormorant Garamond', serif;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background:
+      radial-gradient(circle at 50% 10%, #652239 0%, transparent 40%),
+      radial-gradient(circle at 10% 80%, #381020, transparent 40%),
+      linear-gradient(160deg, #10060b, #240a16, #10060b);
+}
+
+.stars {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+      radial-gradient(2px 2px at 20% 30%, white, transparent),
+      radial-gradient(2px 2px at 80% 40%, #ffb5ca, transparent),
+      radial-gradient(1px 1px at 50% 70%, white, transparent),
+      radial-gradient(2px 2px at 10% 80%, #ff8ca9, transparent);
+    background-size: 220px 220px;
+    animation: sparkle 4s infinite alternate;
+}
+
+@keyframes sparkle {
+    from { opacity: .3; }
+    to { opacity: 1; }
+}
+
+.moon {
+    position: fixed;
+    width: 75px;
+    height: 75px;
+    border-radius: 50%;
+    background: #ffe1d5;
+    box-shadow: 0 0 40px #ff9cad;
+    top: 35px;
+    right: 8%;
+    opacity: .8;
+}
+
+header {
+    text-align: center;
+    padding: 30px 15px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: #e6a0b1;
+}
+
+section {
+    width: 100%;
+    padding: 75px 20px;
+    text-align: center;
+}
+
+.hero {
+    min-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding-top: 35px;
+}
+
+.heart {
+    font-size: 40px;
+    color: #ff91ae;
+    animation: beat 1.5s infinite;
+    text-shadow: 0 0 20px #ff477a;
+}
+
+@keyframes beat {
+    50% { transform: scale(1.2); }
+}
+
+h1, h2 {
+    font-weight: normal;
+}
+
+.hero h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(65px, 12vw, 105px);
+    color: #ffb8c9;
+    text-shadow: 0 0 25px #e84e78;
+    margin: 15px 0;
+}
+
+.hero p {
+    font-size: 19px;
+    line-height: 1.8;
+    max-width: 480px;
+    color: #edc3cd;
+}
+
+.scroll {
+    margin-top: 65px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    animation: beat 2s infinite;
+    color: #eaa1b2;
+}
+
+.section-title {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(45px, 9vw, 65px);
+    color: #ffafc1;
+    text-shadow: 0 0 15px #b73559;
+    margin-bottom: 20px;
+}
+
+.subtitle {
+    font-size: 19px;
+    line-height: 1.8;
+    max-width: 550px;
+    margin: auto;
+    color: #e9c2cc;
+}
+
+/* ENVELOPE */
+
+.envelope-area {
+    width: min(240px, 75vw);
+    height: 160px;
+    margin: 45px auto 20px;
+    cursor: pointer;
+    perspective: 800px;
+}
+
+.envelope {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    background: #a83e5c;
+    border-radius: 5px;
+    box-shadow: 0 0 35px #a83c60;
+}
+
+.envelope::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #d97890;
+    clip-path: polygon(0 0, 50% 65%, 100% 0);
+    transform-origin: top;
+    transition: transform .8s;
+    z-index: 3;
+}
+
+.envelope::after {
+    content: "♥";
+    position: absolute;
+    top: 38%;
+    left: 43%;
+    font-size: 40px;
+    color: white;
+    z-index: 4;
+}
+
+.envelope.open::before {
+    transform: rotateX(180deg);
+}
+
+.hint {
+    color: #e7a8b7;
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    margin-top: 15px;
+}
+
+.letter {
+    display: none;
+    background: #fff0e8;
+    color: #70263c;
+    width: 100%;
+    max-width: 470px;
+    margin: 35px auto;
+    padding: 35px 25px;
+    border-radius: 5px;
+    box-shadow: 0 0 35px #db597a;
+    animation: appear 1s ease;
+}
+
+.letter h2 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 48px;
+    margin-bottom: 20px;
+}
+
+.letter p {
+    font-size: 19px;
+    line-height: 1.9;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* INTENTIONS */
+
+.intention {
+    max-width: 500px;
+    margin: 35px auto 0;
+    padding: 30px 25px;
+    border: 1px solid #713044;
+    background: rgba(112, 35, 61, .18);
+    border-radius: 18px;
+}
+
+.intention div {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.intention h3 {
+    font-size: 25px;
+    font-weight: normal;
+    color: #ffb7c7;
+    margin-bottom: 10px;
+}
+
+.intention p {
+    font-size: 18px;
+    line-height: 1.8;
+    color: #eac4cd;
+}
+
+/* FINAL QUESTION */
+
+.question {
+    padding-top: 90px;
+    padding-bottom: 100px;
+}
+
+.question h2 {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(55px, 10vw, 80px);
+    color: #ffb0c2;
+    text-shadow: 0 0 20px #df436d;
+    margin: 20px 0;
+}
+
+.question p {
+    font-size: 18px;
+    line-height: 1.8;
+    max-width: 470px;
+    margin: auto;
+    color: #eac3ce;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 35px;
+}
+
+button {
+    min-height: 48px;
+    padding: 13px 28px;
+    border-radius: 35px;
+    border: 1px solid #ff91a9;
+    background: transparent;
+    color: #ffc6d2;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 20px #e64c77;
+}
+
+.yes {
+    background: #bc3e61;
+    color: white;
+    box-shadow: 0 0 20px #ad3157;
+}
+
+#response {
+    display: none;
+    max-width: 500px;
+    margin: 35px auto;
+    padding: 30px 22px;
+    border: 1px solid #a34b67;
+    border-radius: 18px;
+    background: rgba(100, 28, 52, .4);
+    color: #ffcad5;
+    font-size: 20px;
+    line-height: 1.8;
+    animation: appear 1s ease;
+}
+
+#response h3 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 45px;
+    color: #ffb6c7;
+    font-weight: normal;
+    margin-bottom: 12px;
+}
+
+/* FLOATING PETALS */
+
+.petal {
+    position: fixed;
+    top: -30px;
+    pointer-events: none;
+    z-index: 5;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(500deg);
+        opacity: 0;
+    }
+}
+
+footer {
+    padding: 30px 15px;
+    text-align: center;
+    color: #bc8393;
+    font-family: 'Poppins', sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+/* PHONE RESPONSIVENESS */
+
+@media (max-width: 600px) {
+
+    header {
+        font-size: 9px;
+        letter-spacing: 3px;
+    }
+
+    .moon {
+        width: 45px;
+        height: 45px;
+        top: 65px;
+    }
+
+    section {
+        padding: 60px 18px;
+    }
+
+    .hero {
+        min-height: 85vh;
+    }
+
+    .hero p {
+        font-size: 17px;
+    }
+
+    .letter {
+        padding: 28px 20px;
+    }
+
+    .letter p {
+        font-size: 17px;
+    }
+
+    .intention {
+        padding: 25px 18px;
+    }
+
+    .intention p {
+        font-size: 17px;
+    }
+
+    .buttons {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    button {
+        width: 100%;
+        max-width: 290px;
+        min-height: 52px;
+    }
+
+    .question p {
+        font-size: 17px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+<div class="moon"></div>
+
+<header>
+    A LITTLE SOMETHING FROM MY HEART ♡
+</header>
+
+<!-- OPENING -->
+
+<section class="hero">
+
+    <div class="heart">♡</div>
+
+    <h1>For My One and Only Jaira</h1>
+
+    <p>
+        Among all the ordinary days,
+        there's someone who makes things
+        feel a little more beautiful.
+    </p>
+
+    <p style="margin-top:20px;">
+        And that someone is you. ❤️
+    </p>
+
+    <div class="scroll">
+        SCROLL DOWN TO OPEN YOUR SURPRISE ↓
+    </div>
+
+</section>
+
+<!-- LETTER -->
+
+<section id="letter-section">
+
+    <h2 class="section-title">A Letter For You</h2>
+
+    <p class="subtitle">
+        I have a few things I'd like you to read.
+        Take your time. This is for you.
+    </p>
+
+    <div class="envelope-area" onclick="openLetter()">
+        <div class="envelope" id="envelope"></div>
+    </div>
+
+    <div class="hint" id="hint">
+        TAP THE ENVELOPE TO OPEN ♡
+    </div>
+
+    <div class="letter" id="letter">
+
+        <h2>Dear You,</h2>
+
+        <p>
+            I never expected that an ordinary night would lead me to someone who would eventually become this special to me.
+
+It was unexpected. I wasn't looking for anything, and I never imagined that a simple encounter could leave such a lasting impression. But then I saw you.
+        </p>
+
+        <br>
+
+        <p>
+            Some people say love at first sight isn't real, but maybe they just haven't experienced a moment like that. I don't know if what I felt that night was love, admiration, or simply the beginning of something beautiful. All I know is that something about you caught my attention, and I found myself wanting to know more.
+        </p>
+
+        <br>
+
+        <p>
+            Funny how life works, isn't it? Sometimes, the most unexpected meetings become the memories we never want to forget.
+
+I may have met you by chance, but getting to know you is something I'd like to do intentionally.
+        </p>
+
+        <br>
+
+        <p>
+            And if that unexpected night was the beginning of our story, I hope you'll allow me to see where it could lead.
+
+Because if I could choose to meet you all over again, I'd still choose that same night. ❤️
+        </p>
+
+        <br>
+
+        <p><strong>With genuine intentions, ♡</strong></p>
+        <p style="font-family:'Great Vibes';font-size:32px;">
+            Someone who never expected to meet you but is grateful that he did.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- MY INTENTIONS -->
+
+<section>
+
+    <h2 class="section-title">What I Want You To Know</h2>
+
+    <p class="subtitle">
+        It's not about making big promises.
+        It's about showing genuine intentions
+        through little things.
+    </p>
+
+    <div class="intention">
+
+        <div>🌷</div>
+        <h3>Patience</h3>
+        <p>
+            I won't rush you. I'll respect your pace
+            and give you the time and space you need.
+        </p>
+
+    </div>
+
+    <div class="intention">
+
+        <div>🤍</div>
+        <h3>Respect</h3>
+        <p>
+            Your feelings, boundaries, and decisions
+            will always matter to me.
+        </p>
+
+    </div>
+
+    <div class="intention">
+
+        <div>🌹</div>
+        <h3>Consistency</h3>
+        <p>
+            I want my actions to speak louder than
+            my words. I'll do my best to show up
+            genuinely, not just when it's convenient.
+        </p>
+
+    </div>
+
+    <div class="intention">
+
+        <div>✨</div>
+        <h3>Honesty</h3>
+        <p>
+            I want us to be comfortable being
+            ourselves and communicating honestly.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- THE QUESTION -->
+
+<section class="question" id="question">
+
+    <div class="heart">♡</div>
+
+    <h2>May I Court You?</h2>
+
+    <p>
+        I know this might be unexpected,
+        but I wanted to ask you properly.
+    </p>
+
+    <br>
+
+    <p>
+        I want the opportunity to pursue you,
+        know you better, and show you that
+        my intentions are sincere.
+    </p>
+
+    <br>
+
+    <p>
+        No pressure, no rush.
+        Whatever your answer is,
+        I'll respect it.
+    </p>
+
+    <div class="buttons">
+
+        <button class="yes" onclick="answerYes()">
+            Yes, you may ❤️
+        </button>
+
+        <button onclick="answerMaybe()">
+            I'd like some time 🤍
+        </button>
+
+    </div>
+
+    <div id="response"></div>
+
+</section>
+
+<footer>
+    MADE WITH LOVE, JUST FOR YOU ♡
+    <br><br>
+    RUSSEL JAMES E. RUSIANA
+</footer>
+
+<script>
+
+// OPEN LETTER
+
+function openLetter() {
+
+    const envelope = document.getElementById("envelope");
+    const letter = document.getElementById("letter");
+
+    envelope.classList.add("open");
+    letter.style.display = "block";
+
+    document.getElementById("hint").innerHTML =
+        "A MESSAGE STRAIGHT FROM MY HEART ♡";
+
+    setTimeout(() => {
+        letter.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+    }, 300);
+}
+
+// YES RESPONSE
+
+function answerYes() {
+
+    const response = document.getElementById("response");
+
+    response.style.display = "block";
+
+    response.innerHTML = `
+        <h3>You just made my day! ❤️</h3>
+
+        Thank you for giving me this chance.
+        I can't promise to be perfect,
+        but I promise to be genuine,
+        patient, and intentional.
+
+        <br><br>
+
+        I look forward to knowing you more,
+        creating beautiful memories,
+        and making this journey meaningful.
+
+        <br><br>
+
+        <strong>Let's take this one step at a time. ♡</strong>
+    `;
+
+    createHearts(30);
+
+    response.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+}
+
+// MORE TIME RESPONSE
+
+function answerMaybe() {
+
+    const response = document.getElementById("response");
+
+    response.style.display = "block";
+
+    response.innerHTML = `
+        <h3>Take all the time you need. 🤍</h3>
+
+        I understand, and I don't want
+        you to feel pressured.
+
+        Your feelings matter just as much
+        as mine, and I'll respect your decision.
+
+        <br><br>
+
+        Thank you for taking the time
+        to read my little confession.
+
+        <br><br>
+
+        <strong>Whatever happens, I wish you happiness. ♡</strong>
+    `;
+
+    response.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+}
+
+// FLOATING PETALS
+
+function createPetal() {
+
+    const petal = document.createElement("div");
+
+    petal.className = "petal";
+
+    const decorations = ["🌸", "💗", "♡", "🌹"];
+
+    petal.innerHTML =
+        decorations[Math.floor(Math.random() * decorations.length)];
+
+    petal.style.left = Math.random() * 100 + "vw";
+    petal.style.fontSize = (12 + Math.random() * 15) + "px";
+    petal.style.animationDuration = (5 + Math.random() * 6) + "s";
+
+    document.body.appendChild(petal);
+
+    setTimeout(() => {
+        petal.remove();
+    }, 11000);
+}
+
+setInterval(createPetal, 700);
+
+// EXTRA HEARTS WHEN SHE SAYS YES
+
+function createHearts(amount) {
+
+    for (let i = 0; i < amount; i++) {
+
+        setTimeout(() => {
+            createPetal();
+        }, i * 120);
+
+    }
+}
+
+</script>
+
+</body>
+</html>
